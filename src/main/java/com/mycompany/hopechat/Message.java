@@ -13,9 +13,9 @@ public class Message {
     Scanner sc = new Scanner(System.in);
     
     /*
-    *The logic of the code was created using the assistance of Alex Lee
-    *Alex Lee.(2019).ArrayList in Java Tutorial #36
-    *URL:https://youtu.be/pTAda7qU4LY?si=1xtFQ49Ve0GIbSlC
+    *The logic of the below code was created using the assistance of Coding with John
+    *Alex Lee.(2021).LinkedList vs ArrayList in Java Tutorial - Which Should You Use?
+    *URL:https://youtu.be/5dscMs2hnDI?si=QtY2I7JjFyvcrvUE
     *Date: Accessed on 22 June 2026
     */
     
@@ -114,7 +114,7 @@ public class Message {
         int numMessages = sc.nextInt(); 
         sc.nextLine();
                 
-        for (int i = 1; i  <= numMessages; i++){ // this line of code allow the user to input the number of messages they would like to add
+        for (int i = 0; i  <= numMessages; i++){ // this line of code allow the user to input the number of messages they would like to add
            System.out.println("Message " + i);
            System.out.println("\nPlease enter the recipient number: ");
            String rNum  = sc.nextLine();
