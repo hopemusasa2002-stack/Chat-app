@@ -8,7 +8,6 @@ import java.io.IOException;
  *
  * @author hopem
  */
-
 public class Message {
 
     Scanner sc = new Scanner(System.in);
@@ -88,6 +87,16 @@ public class Message {
         } catch (IOException e) {//this will display an error if the message file can noy be stored (This happens if the try fails)
             System.out.println("ERROR! Message has not been stored!!");
         }
+    }
+    //This method will be used to dsiplay the longest message stored
+    public String longestStoredMessage() {
+        String longest = "";
+        for (String msg : storedMessage) {
+            if (msg.length() > longest.length()) {
+                longest = msg;
+            }
+        }
+        return longest;
     }
 
     public void messageMenu() {//The method below is the is created to display the message menu
@@ -199,10 +208,17 @@ public class Message {
                     int storedChoice = sc.nextInt();
                     sc.nextLine();
                     switch (storedChoice) {
-                        case 1: 
-                    }
-                    break;
+                        case 1:
+                            System.out.println("Stored Messages");
+                            for (String msg : storedMessage) {
+                                System.out.println(msg);
+                            }
+                            break;
 
+                        case 2:
+
+                            break;
+                    }
                 default:
                     System.out.println("Invalid chose! Please select option 1 to 3:");
                     break;
