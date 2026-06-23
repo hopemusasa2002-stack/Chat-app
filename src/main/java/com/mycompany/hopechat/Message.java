@@ -135,12 +135,12 @@ public class Message {
                     for (int i = 1; i <= numMessages; i++) { // this line of code allow the user to input the number of messages they would like to add
                         System.out.println("Message " + i);
                         System.out.println("\nPlease enter the recipient number: ");
-                        String rNum = sc.nextLine();
+                        String rNum = sc.nextLine().trim();
 
                         while (!checkRecipientnum(rNum)) {
                             System.out.println("The cellphone number is incorrectly formated!");
                             System.out.print("\nPlease re-enter the cellphone number again:");
-                            rNum = sc.nextLine();
+                            rNum = sc.nextLine().trim();
                         }
 
                         System.out.println("\nEnter your message:");//this line asks for the user to input their message
@@ -241,17 +241,12 @@ public class Message {
                         case 3:
                             System.out.println("Enter your message ID: ");
                             String searchID = sc.nextLine();
-                            boolean found = false;
                             for (int i = 0; i < storedmessageIDs.size(); i++) {
                                 if (storedmessageIDs.get(i).equalsIgnoreCase(searchID)) {
                                     System.out.println("Message has been Found:");
                                     System.out.println(storedMessage.get(i));
-                                    found = true;
                                 }
 
-                            }
-                            if (!found) {
-                                System.out.println("No Message found with that ID");
                             }
                             break;
 
@@ -285,7 +280,7 @@ public class Message {
                             }
                             break;
 
-                        case 6:
+                        case 6://This method is used to display the message report
                             System.out.println("********** MESSAGE REPORT **********");
 
                             for (int i = 0; i < storedMessage.size(); i++) {

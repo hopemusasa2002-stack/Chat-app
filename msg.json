@@ -130,3 +130,21 @@
 "Recipient": "+27623467890",
 "Message": "Hey when are you arriving for dinner tonight , please let me know ASAP",
 }
+{
+"MessageID": "9800041132",
+"MessageHash": "98:2:HEYDRINK",
+"Recipient": "+27834523489",
+"Message": "Hey can you get me a drink",
+}
+{
+"MessageID": "3345722074",
+"MessageHash": "33:3:WHENHERE",
+"Recipient": "+27834523489",
+"Message": "When will you be here?",
+}
+{
+"MessageID": "7074808570",
+"MessageHash": "70:5:HEYASHLEY",
+"Recipient": "+27834523411",
+"Message": "Hey Ashley",
+}
