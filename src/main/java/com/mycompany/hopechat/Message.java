@@ -21,15 +21,15 @@ public class Message {
     ArrayList<String> sentMessage = new ArrayList<>();//Stores messages that have been successfully sent by the user
     ArrayList<String> storedMessage = new ArrayList<>();//Stores messages that have been stored for then to be viewed
     ArrayList<String> disgardMessage = new ArrayList<>();//Stores message that the user chose to disgard
-    
+
     ArrayList<String> sentMessageHash = new ArrayList<>();//Stores the generated hash for each sent message
     ArrayList<String> sentMessageIDs = new ArrayList<>();//Stores the message IDs generated for each sent message
     ArrayList<String> sentRecipients = new ArrayList<>();//Stores the recipient number for each sent message
-    
+
     ArrayList<String> storedmessageHash = new ArrayList<>();//Stores the generated hash for each message
     ArrayList<String> storedmessageIDs = new ArrayList<>();//Stores the message IDs generated for eavh message
     ArrayList<String> storedrecipients = new ArrayList<>();//Stores the recipient number for each message
-    
+
     public boolean checkRecipientnum(String Recipientnum) {
         String regex = "\\+27\\d{2}\\d{3}\\d{4}";
         return Recipientnum != null && Recipientnum.matches(regex);
@@ -166,7 +166,7 @@ public class Message {
                             sentRecipients.add(rNum);
                             sentMessageHash.add(MessageHash);
                             sentMessageIDs.add(messageID);
-                            
+
                             //this displays the message hash once the message has been sent         
                             System.out.println("The message has been successfully sent!!");
                             System.out.println("\nRecipient: " + rNum);
@@ -201,13 +201,13 @@ public class Message {
 
                 case 2://This method will display the recently sent messages
                     System.out.println("=========== Recently Sent Messages ===========");
-                    
+
                     for (int i = 0; i < sentMessage.size(); i++) {
                         System.out.println("Recipient: " + sentRecipients.get(i));
                         System.out.println("Message: " + sentMessage.get(i));
                         System.out.println("MessageID: " + sentMessageIDs.get(i));
                         System.out.println("Hash: " + sentMessageHash.get(i));
-                        
+
                     }
                     break;
 
@@ -241,13 +241,17 @@ public class Message {
                         case 3:
                             System.out.println("Enter your message ID: ");
                             String searchID = sc.nextLine();
-
+                            boolean found = false;
                             for (int i = 0; i < storedmessageIDs.size(); i++) {
                                 if (storedmessageIDs.get(i).equalsIgnoreCase(searchID)) {
                                     System.out.println("Message has been Found:");
                                     System.out.println(storedMessage.get(i));
+                                    found = true;
                                 }
 
+                            }
+                            if (!found) {
+                                System.out.println("No Message found with that ID");
                             }
                             break;
 
@@ -286,6 +290,7 @@ public class Message {
 
                             for (int i = 0; i < storedMessage.size(); i++) {
                                 System.out.println("Hash: " + storedmessageHash.get(i));
+                                System.out.println("Message ID: " + storedmessageIDs.get(i));
                                 System.out.println("Recipent: " + storedrecipients.get(i));
                                 System.out.println("Message: " + storedMessage.get(i));
                             }
