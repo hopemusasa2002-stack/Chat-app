@@ -13,15 +13,16 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author hopem
  */
 public class MessageTest {
-    
-     /**
-    *This test class was obtained using the help of:
-    * Emeris School of Computer Science.(9 April 2025).[PROG121 Unit Testing getting started].Avaliable at:https://youtu.be/MOhiM2SXZl0?si=seE549Bw4FTyexx0 (Accessed: 18 May 2026)
-    */
-    
+
+    /**
+     * This test class was obtained using the help of: Emeris School of Computer
+     * Science.(9 April 2025).[PROG121 Unit Testing getting started].Avaliable
+     * at:https://youtu.be/MOhiM2SXZl0?si=seE549Bw4FTyexx0 (Accessed: 18 May
+     * 2026)
+     */
     public MessageTest() {
     }
-    
+
     @AfterAll
     public static void tearDownClass() {
     }
@@ -59,8 +60,8 @@ public class MessageTest {
         Validation using the matches() method and regex patterns
         learned from Oracle Java Documentation: https://docs.oracle.com/javase/tutorial/essential/regex/
         Date: Accessed 18 May 2026
-        */
-        assertTrue (result.matches("[0-9]{10}"));
+         */
+        assertTrue(result.matches("[0-9]{10}"));
     }
 
     /**
@@ -75,7 +76,7 @@ public class MessageTest {
         String expResult = "00:0:HITONIGHT";
         String result = instance.createMessageHash(messageID, messageNum, msg);
         assertEquals(expResult, result);
-       
+
     }
 
     /**
@@ -90,7 +91,21 @@ public class MessageTest {
         String message = "Hi Keegan, did you receive the payment?";
         Message instance = new Message();
         instance.storeMsgJSON(messageID, messageHash, recipient, message);
-      
+
     }
-    
+
+    /**
+     * Test of longestStoredMessage method, of class Message.
+     */
+    @Test
+    public void testLongestStoredMessage() {
+        Message instance = new Message();
+        instance.storedMessage.add("Can you come over?");
+        instance.storedMessage.add("Hey Ash");
+        instance.storedMessage.add("Where were you? I had asked you to come on time, you disapointed me yet again!");
+        String expResult = "Where were you? I had asked you to come on time, you disapointed me yet again!";
+        String result = instance.longestStoredMessage();
+        assertEquals(expResult, result);
+    }
+
 }
