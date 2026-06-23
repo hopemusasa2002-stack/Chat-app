@@ -23,6 +23,7 @@ public class Message {
     ArrayList<String> disgardMessage = new ArrayList<>();
     ArrayList<String> messageHash = new ArrayList<>();
     ArrayList<String> messageIDs = new ArrayList<>();
+    ArrayList<String> recipients = new ArrayList<>();
 
     public boolean checkRecipientnum(String Recipientnum) {
         String regex = "\\+27\\d{2}\\d{3}\\d{4}";
@@ -156,6 +157,7 @@ public class Message {
 
                         if (sndChoice == 1) {
                             sentMessage.add(msg);
+                            recipients.add(rNum);
                             messageHash.add(MessageHash);
                             messageIDs.add(messageID);
                             //this displays the message hash once the message has been sent         
@@ -182,6 +184,7 @@ public class Message {
                             storeMsgJSON(messageID, MessageHash, rNum, msg);
                             System.out.println("Message successfully stored.");
                             storedMessage.add(msg);
+                            recipients.add(rNum);
                             messageHash.add(MessageHash);
                             messageIDs.add(messageID);
                         }
@@ -219,6 +222,51 @@ public class Message {
                             System.out.println("The Longest stored message:");
                             System.out.println(longestStoredMessage());
                             break;
+                            
+                        case 3:
+                            System.out.println("Enter your message ID: ");
+                            String searchID = sc.nextLine();
+                            
+                            for (int i = 0; i < messageIDs.size(); i++) {
+                                if(messageIDs.get(i).equals(searchID)){
+                                    System.out.println("Message has been Found:");
+                                    System.out.println(storedMessage.get(i));
+                                }
+                                
+                            }
+                            break;
+                            
+                        case 4:
+                            System.out.println("Enter Recipient:");
+                            String recipientSearch = sc.nextLine();
+                            
+                            for (int i = 0; i < recipients.size(); i++) {
+                                if (recipients.get(i).equals(recipientSearch)) {
+                                    System.out.println(storedMessage.get(i));
+                                    
+                                }
+
+                            }
+                            break;
+                            
+                        case 5: 
+                            System.out.println("Enter Message Hash:");
+                            String hashSearch = sc.nextLine();
+                            for (int i = 0; i < messageHash.size(); i++) {
+                                if (messageHash.get(i).equals(hashSearch)) {
+                                    
+                                    storedMessage.remove(i);
+                                    messageHash.remove(i);
+                                    messageIDs.remove(i);
+                                    
+                                    System.out.println("Message Deleted successfully.");  
+                                }
+                                
+                            }
+                            break;
+                            
+                        case 6:
+                            System.out.println("********** MESSAGE REPORT **********");
                     }
                 default:
                     System.out.println("Invalid chose! Please select option 1 to 3:");
