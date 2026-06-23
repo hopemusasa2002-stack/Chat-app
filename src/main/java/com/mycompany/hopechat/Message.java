@@ -1,5 +1,4 @@
 package com.mycompany.hopechat;
-
 import java.util.*;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -102,8 +101,9 @@ public class Message {
         
         String menu = """
                       1. Send Message
-                      2. Coming Soon!!!!
+                      2. Recently sent messages!
                       3. Quit
+                      4. Stored message
                       """;
         System.out.println(menu);
         choice = sc.nextInt(); sc.nextLine();
@@ -144,6 +144,9 @@ public class Message {
         sc.nextLine();
             
         if(sndChoice ==1){
+        sentMessage.add(msg);
+        messageHash.add(MessageHash);
+        messageIDs.add(messageID);
            //this displays the message hash once the message has been sent         
           System.out.println("The message has been successfully sent!!");
           System.out.println("\nRecipient: " +rNum);
@@ -153,6 +156,7 @@ public class Message {
         }
         else if (sndChoice ==2){
           System.out.println("Press 0 to delete the message.");
+          disgardMessage.add(msg);
     /*
     *Code was created using the assistance of GeeksForGeeks
     *URL:https://www.geeksforgeeks.org/java/java-user-input-scanner-class/
@@ -168,6 +172,9 @@ public class Message {
         else if (sndChoice ==3){//This method displays that the message has been stored into the json file
         storeMsgJSON(messageID, MessageHash, rNum, msg);
          System.out.println("Message successfully stored.");
+         storedMessage.add(msg);
+         messageHash.add(MessageHash);
+         messageIDs.add(messageID);
         }
         }    
         
