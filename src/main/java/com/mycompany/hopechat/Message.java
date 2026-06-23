@@ -197,7 +197,7 @@ public class Message {
                     System.out.println("Thank you for chating with HopeChat!!");
                     return;
 
-                case 4:
+                case 4://The following will be the menu for the stored messages 
                     System.out.println("--------Stored Messages---------");
                     System.out.println("1. Display Stored messages");
                     System.out.println("2. Display longest stored messages");
@@ -207,7 +207,7 @@ public class Message {
                     System.out.println("6. Display Report");
                     int storedChoice = sc.nextInt();
                     sc.nextLine();
-                    switch (storedChoice) {
+                    switch (storedChoice) {//The following methods will display the options that are in the menu
                         case 1:
                             System.out.println("Stored Messages");
                             for (String msg : storedMessage) {
@@ -216,7 +216,8 @@ public class Message {
                             break;
 
                         case 2:
-
+                            System.out.println("The Longest stored message:");
+                            System.out.println(longestStoredMessage());
                             break;
                     }
                 default:
