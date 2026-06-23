@@ -94,3 +94,33 @@
 "Recipient": "+27718693002",
 "Message": "Hi Keegan, did you receive the payment?",
 }
+{
+"MessageID": "8129921564",
+"MessageHash": "81:2:CANTODAY",
+"Recipient": "+27834569765",
+"Message": "Can you please come over later on today?",
+}
+{
+"MessageID": "2519750293",
+"MessageHash": "25:2:WHATTONIGHT",
+"Recipient": "+27834567881",
+"Message": "What time will you be coming over tonight?",
+}
+{
+"MessageID": "8462257097",
+"MessageHash": "84:3:CANHOME",
+"Recipient": "+27834567881",
+"Message": "Can you please get for me a bag of chips, body spary, sour gummies,juice,pie, a sandwitch, fries from McD on your way home?",
+}
+{
+"MessageID": "8340169907",
+"MessageHash": "83:2:CANBIRTHDAY",
+"Recipient": "+27834512315",
+"Message": "Can you bring me fries, burgers, drinks, cakes, cupcakes, pizza,sandwitchs for my birthday",
+}
+{
+"MessageID": "9176492484",
+"MessageHash": "91:3:WHATTONIGHT",
+"Recipient": "+27834512315",
+"Message": "What time are you coming over tonight?",
+}

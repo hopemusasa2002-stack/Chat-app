@@ -18,13 +18,18 @@ public class Message {
     *URL:https://youtu.be/5dscMs2hnDI?si=QtY2I7JjFyvcrvUE
     *Date: Accessed on 22 June 2026
      */
-    ArrayList<String> sentMessage = new ArrayList<>();
-    ArrayList<String> storedMessage = new ArrayList<>();
-    ArrayList<String> disgardMessage = new ArrayList<>();
-    ArrayList<String> messageHash = new ArrayList<>();
-    ArrayList<String> messageIDs = new ArrayList<>();
-    ArrayList<String> recipients = new ArrayList<>();
-
+    ArrayList<String> sentMessage = new ArrayList<>();//Stores messages that have been successfully sent by the user
+    ArrayList<String> storedMessage = new ArrayList<>();//Stores messages that have been stored for then to be viewed
+    ArrayList<String> disgardMessage = new ArrayList<>();//Stores message that the user chose to disgard
+    
+    ArrayList<String> sentMessageHash = new ArrayList<>();//Stores the generated hash for each sent message
+    ArrayList<String> sentMessageIDs = new ArrayList<>();//Stores the message IDs generated for each sent message
+    ArrayList<String> sentRecipients = new ArrayList<>();//Stores the recipient number for each sent message
+    
+    ArrayList<String> storedmessageHash = new ArrayList<>();//Stores the generated hash for each message
+    ArrayList<String> storedmessageIDs = new ArrayList<>();//Stores the message IDs generated for eavh message
+    ArrayList<String> storedrecipients = new ArrayList<>();//Stores the recipient number for each message
+    
     public boolean checkRecipientnum(String Recipientnum) {
         String regex = "\\+27\\d{2}\\d{3}\\d{4}";
         return Recipientnum != null && Recipientnum.matches(regex);
@@ -127,7 +132,7 @@ public class Message {
                     int numMessages = sc.nextInt();
                     sc.nextLine();
 
-                    for (int i = 0; i <= numMessages; i++) { // this line of code allow the user to input the number of messages they would like to add
+                    for (int i = 1; i <= numMessages; i++) { // this line of code allow the user to input the number of messages they would like to add
                         System.out.println("Message " + i);
                         System.out.println("\nPlease enter the recipient number: ");
                         String rNum = sc.nextLine();
@@ -158,9 +163,10 @@ public class Message {
 
                         if (sndChoice == 1) {
                             sentMessage.add(msg);
-                            recipients.add(rNum);
-                            messageHash.add(MessageHash);
-                            messageIDs.add(messageID);
+                            sentRecipients.add(rNum);
+                            sentMessageHash.add(MessageHash);
+                            sentMessageIDs.add(messageID);
+                            
                             //this displays the message hash once the message has been sent         
                             System.out.println("The message has been successfully sent!!");
                             System.out.println("\nRecipient: " + rNum);
@@ -185,22 +191,22 @@ public class Message {
                             storeMsgJSON(messageID, MessageHash, rNum, msg);
                             System.out.println("Message successfully stored.");
                             storedMessage.add(msg);
-                            recipients.add(rNum);
-                            messageHash.add(MessageHash);
-                            messageIDs.add(messageID);
+                            storedrecipients.add(rNum);
+                            storedmessageHash.add(MessageHash);
+                            storedmessageIDs.add(messageID);
                         }
                     }
 
                     break;
 
-                case 2:
+                case 2://This method will display the recently sent messages
                     System.out.println("=========== Recently Sent Messages ===========");
                     
                     for (int i = 0; i < sentMessage.size(); i++) {
-                        System.out.println("Recipient: " + recipients.get(i));
+                        System.out.println("Recipient: " + sentRecipients.get(i));
                         System.out.println("Message: " + sentMessage.get(i));
-                        System.out.println("MessageID: " + messageIDs.get(i));
-                        System.out.println("Hash: " + messageHash.get(i));
+                        System.out.println("MessageID: " + sentMessageIDs.get(i));
+                        System.out.println("Hash: " + sentMessageHash.get(i));
                         
                     }
                     break;
@@ -236,8 +242,8 @@ public class Message {
                             System.out.println("Enter your message ID: ");
                             String searchID = sc.nextLine();
 
-                            for (int i = 0; i < messageIDs.size(); i++) {
-                                if (messageIDs.get(i).equals(searchID)) {
+                            for (int i = 0; i < storedmessageIDs.size(); i++) {
+                                if (storedmessageIDs.get(i).equalsIgnoreCase(searchID)) {
                                     System.out.println("Message has been Found:");
                                     System.out.println(storedMessage.get(i));
                                 }
@@ -249,8 +255,8 @@ public class Message {
                             System.out.println("Enter Recipient:");
                             String recipientSearch = sc.nextLine();
 
-                            for (int i = 0; i < recipients.size(); i++) {
-                                if (recipients.get(i).equals(recipientSearch)) {
+                            for (int i = 0; i < storedrecipients.size(); i++) {
+                                if (storedrecipients.get(i).equals(recipientSearch)) {
                                     System.out.println(storedMessage.get(i));
 
                                 }
@@ -261,12 +267,13 @@ public class Message {
                         case 5:
                             System.out.println("Enter Message Hash:");
                             String hashSearch = sc.nextLine();
-                            for (int i = 0; i < messageHash.size(); i++) {
-                                if (messageHash.get(i).equals(hashSearch)) {
+                            for (int i = 0; i < storedmessageHash.size(); i++) {
+                                if (storedmessageHash.get(i).equals(hashSearch)) {
 
                                     storedMessage.remove(i);
-                                    messageHash.remove(i);
-                                    messageIDs.remove(i);
+                                    storedmessageHash.remove(i);
+                                    storedmessageIDs.remove(i);
+                                    storedrecipients.remove(i);
 
                                     System.out.println("Message Deleted successfully.");
                                 }
@@ -278,14 +285,13 @@ public class Message {
                             System.out.println("********** MESSAGE REPORT **********");
 
                             for (int i = 0; i < storedMessage.size(); i++) {
-                                System.out.println("Hash: " + messageHash.get(i));
-                                System.out.println("Recipent: " + recipients.get(i));
+                                System.out.println("Hash: " + storedmessageHash.get(i));
+                                System.out.println("Recipent: " + storedrecipients.get(i));
                                 System.out.println("Message: " + storedMessage.get(i));
-                                System.out.println("********** REPORT COMPLETE **********");
-
                             }
-                            break;
+                            System.out.println("********** REPORT COMPLETE **********");
                     }
+                    break;
                 default:
                     System.out.println("Invalid chose! Please select option 1 to 3:");
                     break;
